@@ -69,6 +69,8 @@
   .jour.j-conges{background:repeating-linear-gradient(135deg,#eceef2 0 6px,#f7f8fa 6px 12px)}
   .jour.j-fermeture{background:repeating-linear-gradient(135deg,#fff7ea 0 6px,#fffdf8 6px 12px)}
   .jour.j-ferie .num{color:var(--alerte)}
+  /* Jour férié : fond rouge très pâle (les congés et fermetures gardent leur hachuré) */
+  .jour.j-ferie:not(.j-conges):not(.j-fermeture){background:#fdeeee;border-color:#f3cfcf}
   /* Vacances scolaires zone C : liseré vert en haut de la case et petite étiquette */
   .jour{position:relative}
   .jour.j-vac{box-shadow:inset 0 4px 0 var(--vac)}
@@ -90,6 +92,7 @@
   .mj.m-conges{background:repeating-linear-gradient(135deg,#9aa1ad 0 2px,#d9dce2 2px 4px)}
   .mj.m-fermeture{background:repeating-linear-gradient(135deg,#f0c27a 0 2px,#fdf0d8 2px 4px)}
   .mj.m-ferie i{color:var(--alerte);font-weight:700}
+  .mj.m-ferie:not(.m-conges):not(.m-fermeture){background:#f9dede}
   .mj.m-vac::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--vac)}
   .mini .compte{font-size:12px;color:var(--doux);margin-top:6px}
   /* Survol en vue année : le jour et tous les jours de la même formation s'éclairent,
@@ -228,6 +231,7 @@
   .selcal .d.we{background:var(--weekend);color:var(--doux)}
   .selcal .d.auj{font-weight:700}
   .selcal .d.ferie{color:var(--alerte)}
+  .selcal .d.ferie:not(.conges):not(.fermeture):not(.choisi){background:#fdeeee}
   .selcal .d.conges{background:repeating-linear-gradient(135deg,#e3e5ea 0 4px,#f5f6f8 4px 8px)}
   .selcal .d.fermeture{background:repeating-linear-gradient(135deg,#fde9c8 0 4px,#fffaf0 4px 8px)}
   .selcal .d.choisi{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
