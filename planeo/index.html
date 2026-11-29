@@ -73,9 +73,9 @@
   .jour.j-ferie:not(.j-conges):not(.j-fermeture){background:#fdeeee;border-color:#f3cfcf}
   /* Vacances scolaires zone C : liseré vert en haut de la case et petite étiquette */
   .jour{position:relative}
-  .jour.j-vac{box-shadow:inset 0 4px 0 var(--vac)}
+  .jour.j-vac{box-shadow:inset 0 2px 0 #9fd6cd}
   .ferm.juif{background:none;color:var(--juif);font-weight:500;padding:0}
-  .vac{position:absolute;top:5px;right:6px;font-size:10px;font-weight:700;color:var(--vac);background:#e2f5f1;border-radius:6px;padding:0 5px;line-height:16px;pointer-events:none}
+  .vac{position:absolute;top:5px;right:6px;font-size:10px;font-weight:700;color:#5fae9f;background:#eef8f6;border-radius:6px;padding:0 5px;line-height:16px;pointer-events:none}
 
   /* Vue année */
   .annee{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -95,7 +95,7 @@
   .mj.m-ferie i{color:var(--alerte);font-weight:700}
   .mj.m-ferie:not(.m-conges):not(.m-fermeture){background:#f9dede}
   .mj.m-juif::before{content:"";position:absolute;top:2px;left:2px;width:5px;height:5px;border-radius:50%;background:var(--juif);z-index:1}
-  .mj.m-vac::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--vac)}
+  .mj.m-vac::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:#9fd6cd}
   .mini .compte{font-size:12px;color:var(--doux);margin-top:6px}
   /* Survol en vue année : le jour et tous les jours de la même formation s'éclairent,
      une bulle annonce organisme, formation et dates. */
@@ -763,7 +763,7 @@ function legende(){
     .map(o=>`<span><i class="pastille" style="background:${o.couleur}"></i>${esc(o.nom)}</span>`).join('')
     + (D.fermetures.some(f=>f.type==='conges') ? '<span><span class="ferm conges">Congés</span></span>' : '')
     + (D.fermetures.some(f=>f.type==='fermeture') ? '<span><span class="ferm fermeture">Fermeture possible</span></span>' : '')
-    + (vue!=='liste' ? '<span><i class="pastille" style="background:var(--vac)"></i>Vacances scolaires zone C</span><span style="color:var(--juif)">✡ Fêtes juives</span>' : '')
+    + (vue!=='liste' ? '<span><i class="pastille" style="background:#9fd6cd"></i>Vacances scolaires zone C</span><span style="color:var(--juif)">✡ Fêtes juives</span>' : '')
     + (D.formations.some(f=>f.jours.length) ? '<span class="doux">Chaque jour : matin / après-midi / soirée</span>' : '');
   const v = $('msgVide');
   if (!D.orgs.length && admin){ v.hidden=false; v.innerHTML='Commencez par créer les organismes de formation (bouton « Organismes »), puis ajoutez les formations.'; }

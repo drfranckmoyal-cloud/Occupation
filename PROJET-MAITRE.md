@@ -104,6 +104,7 @@ puis commit et push dans la foulée.
   inscrit dans la page) : vue Mois, liseré vert en haut de la case et étiquette « Vac. C » ; vue Année, barre verte
   sous la case et mention dans la bulle ; entrée dans la légende. Fin de l'été 2028 à confirmer. Liste à compléter
   quand le ministère publie l'année suivante.
+  Rendu plus discret le 29/11 à la demande de Franck : liseré et barre de 2 px, vert pâle.
 - D28 (29/11) **Jours fériés en rouge pâle** : fond de case rouge très clair dans les vues Mois et Année et dans le
   petit calendrier de saisie ; les congés et fermetures gardent leur hachuré.
 - D29 (29/11) **Fêtes juives en marquage discret** (Hebcal, diaspora, 2025 à 2028, inscrites dans la page) : vue Mois,
