@@ -10,7 +10,7 @@
 <style>
   :root{
     --fond:#f6f5f2; --carte:#fff; --texte:#1f2328; --doux:#6b7280; --trait:#e3e1dc;
-    --accent:#1f4e79; --vac:#0e8f80; --alerte:#b42318; --libre:#efede8; --weekend:#faf9f7;
+    --accent:#1f4e79; --vac:#0e8f80; --juif:#6b5fa8; --alerte:#b42318; --libre:#efede8; --weekend:#faf9f7;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -74,6 +74,7 @@
   /* Vacances scolaires zone C : liseré vert en haut de la case et petite étiquette */
   .jour{position:relative}
   .jour.j-vac{box-shadow:inset 0 4px 0 var(--vac)}
+  .ferm.juif{background:none;color:var(--juif);font-weight:500;padding:0}
   .vac{position:absolute;top:5px;right:6px;font-size:10px;font-weight:700;color:var(--vac);background:#e2f5f1;border-radius:6px;padding:0 5px;line-height:16px;pointer-events:none}
 
   /* Vue année */
@@ -93,6 +94,7 @@
   .mj.m-fermeture{background:repeating-linear-gradient(135deg,#f0c27a 0 2px,#fdf0d8 2px 4px)}
   .mj.m-ferie i{color:var(--alerte);font-weight:700}
   .mj.m-ferie:not(.m-conges):not(.m-fermeture){background:#f9dede}
+  .mj.m-juif::before{content:"";position:absolute;top:2px;left:2px;width:5px;height:5px;border-radius:50%;background:var(--juif);z-index:1}
   .mj.m-vac::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--vac)}
   .mini .compte{font-size:12px;color:var(--doux);margin-top:6px}
   /* Survol en vue année : le jour et tous les jours de la même formation s'éclairent,
@@ -572,6 +574,172 @@ const VACANCES_C = [
   ['2028-04-15','2028-05-01','de printemps'], ['2028-05-25','2028-05-28','du pont de l’Ascension'],
   ['2028-07-04','2028-08-31','d’été (fin à confirmer)'],
 ];
+// Fêtes juives (calendrier Hebcal, diaspora), 2025 à 2028 : la fête commence la veille au soir.
+const FETES_JUIVES = {
+  '2025-01-01':'Hanoucca',
+  '2025-01-02':'Hanoucca',
+  '2025-03-13':'Veille de Pourim',
+  '2025-03-14':'Pourim',
+  '2025-04-12':'Veille de Pessah',
+  '2025-04-13':'Pessah',
+  '2025-04-14':'Pessah',
+  '2025-04-15':'Pessah (demi-fête)',
+  '2025-04-16':'Pessah (demi-fête)',
+  '2025-04-17':'Pessah (demi-fête)',
+  '2025-04-18':'Pessah (demi-fête)',
+  '2025-04-19':'Pessah',
+  '2025-04-20':'Pessah',
+  '2025-06-01':'Veille de Chavouot',
+  '2025-06-02':'Chavouot',
+  '2025-06-03':'Chavouot',
+  '2025-08-02':'Veille de Tisha beAv',
+  '2025-08-03':'Tisha beAv',
+  '2025-09-22':'Veille de Roch Hachana',
+  '2025-09-23':'Roch Hachana',
+  '2025-09-24':'Roch Hachana',
+  '2025-10-01':'Veille de Kippour',
+  '2025-10-02':'Kippour',
+  '2025-10-06':'Veille de Souccot',
+  '2025-10-07':'Souccot',
+  '2025-10-08':'Souccot',
+  '2025-10-09':'Souccot (demi-fête)',
+  '2025-10-10':'Souccot (demi-fête)',
+  '2025-10-11':'Souccot (demi-fête)',
+  '2025-10-12':'Souccot (demi-fête)',
+  '2025-10-13':'Souccot (demi-fête)',
+  '2025-10-14':'Chemini Atseret',
+  '2025-10-15':'Simhat Torah',
+  '2025-12-14':'Hanoucca',
+  '2025-12-15':'Hanoucca',
+  '2025-12-16':'Hanoucca',
+  '2025-12-17':'Hanoucca',
+  '2025-12-18':'Hanoucca',
+  '2025-12-19':'Hanoucca',
+  '2025-12-20':'Hanoucca',
+  '2025-12-21':'Hanoucca',
+  '2025-12-22':'Hanoucca',
+  '2026-03-02':'Veille de Pourim',
+  '2026-03-03':'Pourim',
+  '2026-04-01':'Veille de Pessah',
+  '2026-04-02':'Pessah',
+  '2026-04-03':'Pessah',
+  '2026-04-04':'Pessah (demi-fête)',
+  '2026-04-05':'Pessah (demi-fête)',
+  '2026-04-06':'Pessah (demi-fête)',
+  '2026-04-07':'Pessah (demi-fête)',
+  '2026-04-08':'Pessah',
+  '2026-04-09':'Pessah',
+  '2026-05-21':'Veille de Chavouot',
+  '2026-05-22':'Chavouot',
+  '2026-05-23':'Chavouot',
+  '2026-07-22':'Veille de Tisha beAv',
+  '2026-07-23':'Tisha beAv',
+  '2026-09-11':'Veille de Roch Hachana',
+  '2026-09-12':'Roch Hachana',
+  '2026-09-13':'Roch Hachana',
+  '2026-09-20':'Veille de Kippour',
+  '2026-09-21':'Kippour',
+  '2026-09-25':'Veille de Souccot',
+  '2026-09-26':'Souccot',
+  '2026-09-27':'Souccot',
+  '2026-09-28':'Souccot (demi-fête)',
+  '2026-09-29':'Souccot (demi-fête)',
+  '2026-09-30':'Souccot (demi-fête)',
+  '2026-10-01':'Souccot (demi-fête)',
+  '2026-10-02':'Souccot (demi-fête)',
+  '2026-10-03':'Chemini Atseret',
+  '2026-10-04':'Simhat Torah',
+  '2026-12-04':'Hanoucca',
+  '2026-12-05':'Hanoucca',
+  '2026-12-06':'Hanoucca',
+  '2026-12-07':'Hanoucca',
+  '2026-12-08':'Hanoucca',
+  '2026-12-09':'Hanoucca',
+  '2026-12-10':'Hanoucca',
+  '2026-12-11':'Hanoucca',
+  '2026-12-12':'Hanoucca',
+  '2027-03-22':'Veille de Pourim',
+  '2027-03-23':'Pourim',
+  '2027-04-21':'Veille de Pessah',
+  '2027-04-22':'Pessah',
+  '2027-04-23':'Pessah',
+  '2027-04-24':'Pessah (demi-fête)',
+  '2027-04-25':'Pessah (demi-fête)',
+  '2027-04-26':'Pessah (demi-fête)',
+  '2027-04-27':'Pessah (demi-fête)',
+  '2027-04-28':'Pessah',
+  '2027-04-29':'Pessah',
+  '2027-06-10':'Veille de Chavouot',
+  '2027-06-11':'Chavouot',
+  '2027-06-12':'Chavouot',
+  '2027-08-11':'Veille de Tisha beAv',
+  '2027-08-12':'Tisha beAv',
+  '2027-10-01':'Veille de Roch Hachana',
+  '2027-10-02':'Roch Hachana',
+  '2027-10-03':'Roch Hachana',
+  '2027-10-10':'Veille de Kippour',
+  '2027-10-11':'Kippour',
+  '2027-10-15':'Veille de Souccot',
+  '2027-10-16':'Souccot',
+  '2027-10-17':'Souccot',
+  '2027-10-18':'Souccot (demi-fête)',
+  '2027-10-19':'Souccot (demi-fête)',
+  '2027-10-20':'Souccot (demi-fête)',
+  '2027-10-21':'Souccot (demi-fête)',
+  '2027-10-22':'Souccot (demi-fête)',
+  '2027-10-23':'Chemini Atseret',
+  '2027-10-24':'Simhat Torah',
+  '2027-12-24':'Hanoucca',
+  '2027-12-25':'Hanoucca',
+  '2027-12-26':'Hanoucca',
+  '2027-12-27':'Hanoucca',
+  '2027-12-28':'Hanoucca',
+  '2027-12-29':'Hanoucca',
+  '2027-12-30':'Hanoucca',
+  '2027-12-31':'Hanoucca',
+  '2028-01-01':'Hanoucca',
+  '2028-03-11':'Veille de Pourim',
+  '2028-03-12':'Pourim',
+  '2028-04-10':'Veille de Pessah',
+  '2028-04-11':'Pessah',
+  '2028-04-12':'Pessah',
+  '2028-04-13':'Pessah (demi-fête)',
+  '2028-04-14':'Pessah (demi-fête)',
+  '2028-04-15':'Pessah (demi-fête)',
+  '2028-04-16':'Pessah (demi-fête)',
+  '2028-04-17':'Pessah',
+  '2028-04-18':'Pessah',
+  '2028-05-30':'Veille de Chavouot',
+  '2028-05-31':'Chavouot',
+  '2028-06-01':'Chavouot',
+  '2028-07-31':'Veille de Tisha beAv',
+  '2028-08-01':'Tisha beAv',
+  '2028-09-20':'Veille de Roch Hachana',
+  '2028-09-21':'Roch Hachana',
+  '2028-09-22':'Roch Hachana',
+  '2028-09-29':'Veille de Kippour',
+  '2028-09-30':'Kippour',
+  '2028-10-04':'Veille de Souccot',
+  '2028-10-05':'Souccot',
+  '2028-10-06':'Souccot',
+  '2028-10-07':'Souccot (demi-fête)',
+  '2028-10-08':'Souccot (demi-fête)',
+  '2028-10-09':'Souccot (demi-fête)',
+  '2028-10-10':'Souccot (demi-fête)',
+  '2028-10-11':'Souccot (demi-fête)',
+  '2028-10-12':'Chemini Atseret',
+  '2028-10-13':'Simhat Torah',
+  '2028-12-12':'Hanoucca',
+  '2028-12-13':'Hanoucca',
+  '2028-12-14':'Hanoucca',
+  '2028-12-15':'Hanoucca',
+  '2028-12-16':'Hanoucca',
+  '2028-12-17':'Hanoucca',
+  '2028-12-18':'Hanoucca',
+  '2028-12-19':'Hanoucca',
+  '2028-12-20':'Hanoucca'
+};
+const feteJuive = k => FETES_JUIVES[k] || '';
 const vacances = k => { const v = VACANCES_C.find(([d,f])=>k>=d && k<=f); return v ? 'Vacances '+v[2]+' (zone C)' : ''; };
 
 // Numéro de semaine officiel (ISO 8601 : semaines du lundi au dimanche, semaine 1 = celle du premier jeudi).
@@ -595,7 +763,7 @@ function legende(){
     .map(o=>`<span><i class="pastille" style="background:${o.couleur}"></i>${esc(o.nom)}</span>`).join('')
     + (D.fermetures.some(f=>f.type==='conges') ? '<span><span class="ferm conges">Congés</span></span>' : '')
     + (D.fermetures.some(f=>f.type==='fermeture') ? '<span><span class="ferm fermeture">Fermeture possible</span></span>' : '')
-    + (vue!=='liste' ? '<span><i class="pastille" style="background:var(--vac)"></i>Vacances scolaires zone C</span>' : '')
+    + (vue!=='liste' ? '<span><i class="pastille" style="background:var(--vac)"></i>Vacances scolaires zone C</span><span style="color:var(--juif)">✡ Fêtes juives</span>' : '')
     + (D.formations.some(f=>f.jours.length) ? '<span class="doux">Chaque jour : matin / après-midi / soirée</span>' : '');
   const v = $('msgVide');
   if (!D.orgs.length && admin){ v.hidden=false; v.innerHTML='Commencez par créer les organismes de formation (bouton « Organismes »), puis ajoutez les formations.'; }
@@ -623,6 +791,8 @@ function rendreMois(){
     if (vac) h += `<span class="vac">Vac. C</span>`;
     if (fe) h += `<span class="ferm ${fe.type}" title="${esc(TYPES_F[fe.type]+(fe.note?' — '+fe.note:''))}">${TYPES_F[fe.type]}${fe.note?' · '+esc(fe.note):''}</span>`;
     else if (fer) h += `<span class="ferm ferie">${fer}</span>`;
+    const fj = feteJuive(k);
+    if (fj) h += `<span class="ferm juif" title="Fête juive : ${esc(fj)}">✡ ${esc(fj)}</span>`;
     for (const [b,nom,court] of BANDES){
       const fs = ix[k]?.[b] || [];
       if (!fs.length){ h += `<div class="creneau vide" title="${nom} : libre">.</div>`; continue; }
@@ -650,12 +820,12 @@ function rendreAnnee(){
       const k=iso(d), tous = BANDES.map(([b])=>ix[k]?.[b]||[]), fs = tous.map(l=>l[0]);
       const plein = fs.some(Boolean); if (plein) occ++;
       const fe = ixF[k], fer = ferie(k);
-      const vac = vacances(k);
-      const t = [fe?TYPES_F[fe.type]+(fe.note?' — '+fe.note:''):'', fer||'', vac]
+      const vac = vacances(k), fj = feteJuive(k);
+      const t = [fe?TYPES_F[fe.type]+(fe.note?' — '+fe.note:''):'', fer||'', vac, fj?'✡ '+fj:'']
         .concat(BANDES.map(([,n],i)=>tous[i].length?`${n} : `+tous[i].map(f=>`${org(f.org).nom} — ${f.titre}`).join(' + '):'')).filter(Boolean).join('\n');
       // Superposition : bande rayée aux couleurs des organismes concernés.
       const fond = l => l.length>1 ? `repeating-linear-gradient(90deg,${l.map((f,i)=>`${org(f.org).couleur} ${i*3}px ${(i+1)*3}px`).join(',')})` : org(l[0].org).couleur;
-      g += `<div class="mj${plein?' plein':''}${k===auj?' auj':''}${fe?' m-'+fe.type:''}${fer?' m-ferie':''}${vac?' m-vac':''}" data-jour="${k}">`
+      g += `<div class="mj${plein?' plein':''}${k===auj?' auj':''}${fe?' m-'+fe.type:''}${fer?' m-ferie':''}${vac?' m-vac':''}${fj?' m-juif':''}" data-jour="${k}">`
          + tous.map(l=>`<b${l.length?` style="background:${fond(l)}"`:''}></b>`).join('')
          + `<i>${d.getDate()}</i></div>`;
     }
@@ -815,8 +985,8 @@ function survol(e){
   if (!c){ finSurvol(); return; }
   const k = c.dataset.jour, fs = D.formations.filter(f=>f.jours.includes(k))
     .sort((a,b)=>CRENEAUX.findIndex(x=>x.id===a.creneau)-CRENEAUX.findIndex(x=>x.id===b.creneau));
-  const fe = indexF()[k], fer = ferie(k), vac = vacances(k);
-  if (!fs.length && !fe && !fer && !vac){ finSurvol(); return; }
+  const fe = indexF()[k], fer = ferie(k), vac = vacances(k), fj = feteJuive(k);
+  if (!fs.length && !fe && !fer && !vac && !fj){ finSurvol(); return; }
   // Éclaire le jour survolé et tous les jours des formations concernées.
   const tous = new Set([k, ...fs.flatMap(f=>f.jours)]);
   document.querySelectorAll('.mj[data-jour]').forEach(x=>x.classList.toggle('sur', tous.has(x.dataset.jour)));
@@ -829,7 +999,8 @@ function survol(e){
     + (fs.length>1 && fs.some((f,i)=>fs.some((g,j)=>i<j && creneau(f.creneau).couvre.some(x=>creneau(g.creneau).couvre.includes(x)))) ? '<div class="bx" style="color:var(--alerte)">⚠ Superposition sur un même créneau</div>' : '')
     + (fe ? `<div class="bx">${TYPES_F[fe.type]}${fe.note?' — '+esc(fe.note):''}</div>` : '')
     + (fer ? `<div class="bx" style="color:var(--alerte)">Jour férié : ${fer}</div>` : '')
-    + (vac ? `<div class="bx" style="color:var(--vac)">${vac}</div>` : '');
+    + (vac ? `<div class="bx" style="color:var(--vac)">${vac}</div>` : '')
+    + (fj ? `<div class="bx" style="color:var(--juif)">✡ ${esc(fj)}</div>` : '');
   b.hidden = false;
   placerBulle(e);
 }

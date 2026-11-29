@@ -106,6 +106,9 @@ puis commit et push dans la foulée.
   quand le ministère publie l'année suivante.
 - D28 (29/11) **Jours fériés en rouge pâle** : fond de case rouge très clair dans les vues Mois et Année et dans le
   petit calendrier de saisie ; les congés et fermetures gardent leur hachuré.
+- D29 (29/11) **Fêtes juives en marquage discret** (Hebcal, diaspora, 2025 à 2028, inscrites dans la page) : vue Mois,
+  petite mention violette « ✡ Kippour », y compris la veille (la fête commence le soir) et les demi-fêtes ; vue Année,
+  petit point violet en haut à gauche et mention dans la bulle ; entrée dans la légende. À compléter pour 2029.
 - D14 (02/10) Un chevauchement apparaît en deux couleurs, entouré de rouge.
 
 ## Questions ouvertes
