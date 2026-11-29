@@ -10,7 +10,7 @@
 <style>
   :root{
     --fond:#f6f5f2; --carte:#fff; --texte:#1f2328; --doux:#6b7280; --trait:#e3e1dc;
-    --accent:#1f4e79; --alerte:#b42318; --libre:#efede8; --weekend:#faf9f7;
+    --accent:#1f4e79; --vac:#0e8f80; --alerte:#b42318; --libre:#efede8; --weekend:#faf9f7;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--fond);color:var(--texte);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -69,6 +69,10 @@
   .jour.j-conges{background:repeating-linear-gradient(135deg,#eceef2 0 6px,#f7f8fa 6px 12px)}
   .jour.j-fermeture{background:repeating-linear-gradient(135deg,#fff7ea 0 6px,#fffdf8 6px 12px)}
   .jour.j-ferie .num{color:var(--alerte)}
+  /* Vacances scolaires zone C : liseré vert en haut de la case et petite étiquette */
+  .jour{position:relative}
+  .jour.j-vac{box-shadow:inset 0 4px 0 var(--vac)}
+  .vac{position:absolute;top:5px;right:6px;font-size:10px;font-weight:700;color:var(--vac);background:#e2f5f1;border-radius:6px;padding:0 5px;line-height:16px;pointer-events:none}
 
   /* Vue année */
   .annee{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
@@ -86,6 +90,7 @@
   .mj.m-conges{background:repeating-linear-gradient(135deg,#9aa1ad 0 2px,#d9dce2 2px 4px)}
   .mj.m-fermeture{background:repeating-linear-gradient(135deg,#f0c27a 0 2px,#fdf0d8 2px 4px)}
   .mj.m-ferie i{color:var(--alerte);font-weight:700}
+  .mj.m-vac::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--vac)}
   .mini .compte{font-size:12px;color:var(--doux);margin-top:6px}
   /* Survol en vue année : le jour et tous les jours de la même formation s'éclairent,
      une bulle annonce organisme, formation et dates. */
@@ -551,6 +556,20 @@ function feries(a){
 }
 const ferie = k => feries(+k.slice(0,4))[k];
 
+// Vacances scolaires de la zone C (Paris, Créteil, Versailles), calendrier officiel de l'Éducation
+// nationale (data.education.gouv.fr), relevé le 29/11/2026 : du premier au dernier jour de vacances.
+// À compléter quand le ministère publie l'année suivante.
+const VACANCES_C = [
+  ['2025-10-18','2025-11-02','de la Toussaint'], ['2025-12-20','2026-01-04','de Noël'], ['2026-02-21','2026-03-08','d’hiver'],
+  ['2026-04-18','2026-05-03','de printemps'], ['2026-05-14','2026-05-17','du pont de l’Ascension'], ['2026-07-04','2026-08-31','d’été'],
+  ['2026-10-17','2026-11-01','de la Toussaint'], ['2026-12-19','2027-01-03','de Noël'], ['2027-02-06','2027-02-21','d’hiver'],
+  ['2027-04-03','2027-04-18','de printemps'], ['2027-05-07','2027-05-07','du pont de l’Ascension'], ['2027-07-03','2027-08-31','d’été'],
+  ['2027-10-23','2027-11-07','de la Toussaint'], ['2027-12-18','2028-01-02','de Noël'], ['2028-02-12','2028-02-27','d’hiver'],
+  ['2028-04-15','2028-05-01','de printemps'], ['2028-05-25','2028-05-28','du pont de l’Ascension'],
+  ['2028-07-04','2028-08-31','d’été (fin à confirmer)'],
+];
+const vacances = k => { const v = VACANCES_C.find(([d,f])=>k>=d && k<=f); return v ? 'Vacances '+v[2]+' (zone C)' : ''; };
+
 // Numéro de semaine officiel (ISO 8601 : semaines du lundi au dimanche, semaine 1 = celle du premier jeudi).
 function numSemaine(d){
   const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -572,6 +591,7 @@ function legende(){
     .map(o=>`<span><i class="pastille" style="background:${o.couleur}"></i>${esc(o.nom)}</span>`).join('')
     + (D.fermetures.some(f=>f.type==='conges') ? '<span><span class="ferm conges">Congés</span></span>' : '')
     + (D.fermetures.some(f=>f.type==='fermeture') ? '<span><span class="ferm fermeture">Fermeture possible</span></span>' : '')
+    + (vue!=='liste' ? '<span><i class="pastille" style="background:var(--vac)"></i>Vacances scolaires zone C</span>' : '')
     + (D.formations.some(f=>f.jours.length) ? '<span class="doux">Chaque jour : matin / après-midi / soirée</span>' : '');
   const v = $('msgVide');
   if (!D.orgs.length && admin){ v.hidden=false; v.innerHTML='Commencez par créer les organismes de formation (bouton « Organismes »), puis ajoutez les formations.'; }
@@ -593,7 +613,10 @@ function rendreMois(){
     const fe = ixF[k], fer = ferie(k);
     if (fe) cl.push('j-'+fe.type);
     if (fer) cl.push('j-ferie');
-    h += `<div class="${cl.join(' ')}" data-jour="${k}"><span class="num">${d.getDate()}</span>`;
+    const vac = vacances(k);
+    if (vac) cl.push('j-vac');
+    h += `<div class="${cl.join(' ')}" data-jour="${k}"${vac?` title="${esc(vac)}"`:''}><span class="num">${d.getDate()}</span>`;
+    if (vac) h += `<span class="vac">Vac. C</span>`;
     if (fe) h += `<span class="ferm ${fe.type}" title="${esc(TYPES_F[fe.type]+(fe.note?' — '+fe.note:''))}">${TYPES_F[fe.type]}${fe.note?' · '+esc(fe.note):''}</span>`;
     else if (fer) h += `<span class="ferm ferie">${fer}</span>`;
     for (const [b,nom,court] of BANDES){
@@ -623,11 +646,12 @@ function rendreAnnee(){
       const k=iso(d), tous = BANDES.map(([b])=>ix[k]?.[b]||[]), fs = tous.map(l=>l[0]);
       const plein = fs.some(Boolean); if (plein) occ++;
       const fe = ixF[k], fer = ferie(k);
-      const t = [fe?TYPES_F[fe.type]+(fe.note?' — '+fe.note:''):'', fer||'']
+      const vac = vacances(k);
+      const t = [fe?TYPES_F[fe.type]+(fe.note?' — '+fe.note:''):'', fer||'', vac]
         .concat(BANDES.map(([,n],i)=>tous[i].length?`${n} : `+tous[i].map(f=>`${org(f.org).nom} — ${f.titre}`).join(' + '):'')).filter(Boolean).join('\n');
       // Superposition : bande rayée aux couleurs des organismes concernés.
       const fond = l => l.length>1 ? `repeating-linear-gradient(90deg,${l.map((f,i)=>`${org(f.org).couleur} ${i*3}px ${(i+1)*3}px`).join(',')})` : org(l[0].org).couleur;
-      g += `<div class="mj${plein?' plein':''}${k===auj?' auj':''}${fe?' m-'+fe.type:''}${fer?' m-ferie':''}" data-jour="${k}">`
+      g += `<div class="mj${plein?' plein':''}${k===auj?' auj':''}${fe?' m-'+fe.type:''}${fer?' m-ferie':''}${vac?' m-vac':''}" data-jour="${k}">`
          + tous.map(l=>`<b${l.length?` style="background:${fond(l)}"`:''}></b>`).join('')
          + `<i>${d.getDate()}</i></div>`;
     }
@@ -787,8 +811,8 @@ function survol(e){
   if (!c){ finSurvol(); return; }
   const k = c.dataset.jour, fs = D.formations.filter(f=>f.jours.includes(k))
     .sort((a,b)=>CRENEAUX.findIndex(x=>x.id===a.creneau)-CRENEAUX.findIndex(x=>x.id===b.creneau));
-  const fe = indexF()[k], fer = ferie(k);
-  if (!fs.length && !fe && !fer){ finSurvol(); return; }
+  const fe = indexF()[k], fer = ferie(k), vac = vacances(k);
+  if (!fs.length && !fe && !fer && !vac){ finSurvol(); return; }
   // Éclaire le jour survolé et tous les jours des formations concernées.
   const tous = new Set([k, ...fs.flatMap(f=>f.jours)]);
   document.querySelectorAll('.mj[data-jour]').forEach(x=>x.classList.toggle('sur', tous.has(x.dataset.jour)));
@@ -800,7 +824,8 @@ function survol(e){
         <span class="dt">${creneau(f.creneau).nom} · ${f.jours.length} jour${f.jours.length>1?'s':''} : ${datesCourtes(f.jours)}</span></div>`; }).join('')
     + (fs.length>1 && fs.some((f,i)=>fs.some((g,j)=>i<j && creneau(f.creneau).couvre.some(x=>creneau(g.creneau).couvre.includes(x)))) ? '<div class="bx" style="color:var(--alerte)">⚠ Superposition sur un même créneau</div>' : '')
     + (fe ? `<div class="bx">${TYPES_F[fe.type]}${fe.note?' — '+esc(fe.note):''}</div>` : '')
-    + (fer ? `<div class="bx" style="color:var(--alerte)">Jour férié : ${fer}</div>` : '');
+    + (fer ? `<div class="bx" style="color:var(--alerte)">Jour férié : ${fer}</div>` : '')
+    + (vac ? `<div class="bx" style="color:var(--vac)">${vac}</div>` : '');
   b.hidden = false;
   placerBulle(e);
 }

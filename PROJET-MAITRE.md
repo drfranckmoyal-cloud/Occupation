@@ -100,6 +100,10 @@ puis commit et push dans la foulée.
 - D26 (10/10) **Numéros de semaine** (ISO 8601, ceux des agendas) : dans la liste, un séparateur par
   semaine « Semaine 46 · du 9 au 15 novembre » ; dans la vue Mois, une colonne « Sem. » à gauche avec
   S44, S45…
+- D27 (29/11) **Vacances scolaires zone C** (calendrier officiel data.education.gouv.fr, 2025-2026 à 2027-2028,
+  inscrit dans la page) : vue Mois, liseré vert en haut de la case et étiquette « Vac. C » ; vue Année, barre verte
+  sous la case et mention dans la bulle ; entrée dans la légende. Fin de l'été 2028 à confirmer. Liste à compléter
+  quand le ministère publie l'année suivante.
 - D14 (02/10) Un chevauchement apparaît en deux couleurs, entouré de rouge.
 
 ## Questions ouvertes
