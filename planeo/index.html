@@ -1133,7 +1133,7 @@ function ouvrir(f, jour){
 }
 $('btnAjout').onclick=()=>ouvrir(null);
 // Le nombre de places ne concerne que les formations CEMEDIS.
-const estCemedis = id => /^cemedis/i.test(org(id).nom);
+const estCemedis = id => /^\s*cemedis\s*$/i.test(org(id).nom);
 function majPlaces(){ $('fPlacesBloc').hidden = !estCemedis($('fOrg').value); }
 $('fOrg').onchange=()=>{ majTitres(); majPlaces(); };
 $('fCreneau').onchange=verifier;

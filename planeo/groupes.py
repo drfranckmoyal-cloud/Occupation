@@ -308,7 +308,8 @@ def releve_tous():
 
 
 def formations_cemedis(planning):
-    orgs = {o["id"] for o in planning.get("orgs", []) if sans_accents(o.get("nom", "")).startswith("cemedis")}
+    # Le nom exact : « Cemedis MOBILITÉ » est un autre organisme, hors de l'onglet Groupes.
+    orgs = {o["id"] for o in planning.get("orgs", []) if sans_accents(o.get("nom", "")).strip() == "cemedis"}
     return [f for f in planning.get("formations", []) if f.get("org") in orgs]
 
 

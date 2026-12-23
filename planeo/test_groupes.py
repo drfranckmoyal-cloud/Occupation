@@ -69,13 +69,15 @@ verifie("colonnes trouvées", G._colonnes(ENTETES),
 # --- Le planning : deux formations CEMEDIS, une d'un autre organisme le même jour qu'ICON
 planning = {"version": 1, "orgs": [
     {"id": "o1", "nom": "CEMEDIS", "couleur": "#1f77b4", "titres": []},
-    {"id": "o2", "nom": "SMILECLUB", "couleur": "#d6731c", "titres": []}],
+    {"id": "o2", "nom": "SMILECLUB", "couleur": "#d6731c", "titres": []},
+    {"id": "o3", "nom": "Cemedis MOBILITÉ", "couleur": "#7c3aed", "titres": []}],
     "formations": [
     {"id": "f1", "org": "o1", "titre": "Stratification Niveau 1", "creneau": "apm", "jours": ["2030-11-09"], "note": "", "places": 1},
     {"id": "f2", "org": "o1", "titre": "Inlay - Onlay - Overlay", "creneau": "apm", "jours": ["2030-11-23"], "note": ""},
     {"id": "f3", "org": "o1", "titre": "Eclaircissement + ICON", "creneau": "soir", "jours": ["2030-11-30"], "note": ""},
     {"id": "f4", "org": "o2", "titre": "Autre organisme", "creneau": "matin", "jours": ["2030-11-09"], "note": ""}],
     "fermetures": []}
+planning["formations"].append({"id": "f5", "org": "o3", "titre": "Mobilité", "creneau": "matin", "jours": ["2030-11-09"], "note": ""})
 A._ecrire(planning)
 
 c = A.app.test_client()

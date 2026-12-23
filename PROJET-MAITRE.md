@@ -110,6 +110,8 @@ puis commit et push dans la foulée.
 - D29 (29/11) **Fêtes juives en marquage discret** (Hebcal, diaspora, 2025 à 2028, inscrites dans la page) : vue Mois,
   petite mention violette « ✡ Kippour », y compris la veille (la fête commence le soir) et les demi-fêtes ; vue Année,
   petit point violet en haut à gauche et mention dans la bulle ; entrée dans la légende. À compléter pour 2029.
+- D30 (23/12) **Organisme « Cemedis MOBILITÉ »** ajouté (violet #7c3aed). L'onglet Groupes et le nombre de places
+  restent réservés à l'organisme nommé exactement CEMEDIS.
 - D14 (02/10) Un chevauchement apparaît en deux couleurs, entouré de rouge.
 
 ## Questions ouvertes
