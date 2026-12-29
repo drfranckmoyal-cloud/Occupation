@@ -272,3 +272,4 @@ devra donner une fois l'autorisation Google sur le compte propriétaire des form
   reportée à l'étape 2 : sans accès à Google Contacts, elle ne dirait rien de vrai.
 - **29/12/2026** — Récapitulatif PDF des formations à venir demandé par Franck : `outils/recap_pdf.py` (à relancer sur une copie
   fraîche de `occupation.json`) ; premier PDF remis sur le Bureau, 46 formations, 2 pages.
+  Seconde présentation le même jour, option `--melange` : liste continue par date, lignes teintées, colonne « Pour qui ».
