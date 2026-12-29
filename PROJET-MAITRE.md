@@ -270,3 +270,5 @@ devra donner une fois l'autorisation Google sur le compte propriétaire des form
   `planeo/releve.py` (relevé du matin), onglet Groupes et nombre de places dans `planeo/index.html`.
   47 essais (`planeo/test_groupes.py`) et essai de bout en bout sur un faux classeur. La colonne « Répertoire » est
   reportée à l'étape 2 : sans accès à Google Contacts, elle ne dirait rien de vrai.
+- **29/12/2026** — Récapitulatif PDF des formations à venir demandé par Franck : `outils/recap_pdf.py` (à relancer sur une copie
+  fraîche de `occupation.json`) ; premier PDF remis sur le Bureau, 46 formations, 2 pages.
